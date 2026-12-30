@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 10
   backend:
-    build: ./backend
+    image: prakash143anime/findit-backend:1.0
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/findit
       SPRING_DATASOURCE_USERNAME: findit
@@ -30,7 +30,7 @@ services:
       database:
         condition: service_healthy
   frontend:
-    build: ./frontend
+    image: prakash143anime/findit-frontend:1.0
     ports:
       - "${FRONTEND_PORT:-3001}:80"
     depends_on:
