@@ -1,0 +1,395 @@
+# FINDIT – COMPLETE FRONTEND DEVELOPMENT INSTRUCTIONS
+
+## 1. Project Overview
+
+**Project Name:** FindIt – Smart Campus Lost & Found Portal
+
+**Project Domain:** College Campus Management
+
+**Objective:**
+
+Develop a modern, responsive, user-friendly web application that helps students and staff report lost and found belongings, search for missing items, submit ownership claims and track item recovery.
+
+The frontend must be developed using:
+
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router DOM
+- Axios or Fetch API
+
+Do not introduce unnecessary frameworks or libraries.
+
+## 2. Application User Roles
+
+The application must support two roles:
+
+### USER
+A registered student or staff member who can:
+
+- Register and log in.
+- View the dashboard.
+- Report lost belongings.
+- Report found belongings.
+- Browse available found items.
+- Search and filter items.
+- View item details.
+- Submit ownership claims.
+- View personal reports.
+- Track submitted claims.
+- Log out.
+
+### ADMIN
+
+An administrator who can:
+
+- Log in.
+- View the admin dashboard.
+- View all registered users.
+- View all reported items.
+- View all submitted claims.
+- Review ownership claims.
+- Approve or reject claims.
+- Monitor returned items.
+- View application statistics.
+
+Do not allow public registration as an ADMIN.
+
+## 3. Required Pages
+
+### A. Public Pages
+
+1. Login Page
+   - Email input.
+   - Password input.
+   - Login button.
+   - Link to registration page.
+   - Input validation.
+   - Error messages.
+
+2. Registration Page
+   - Full name.
+   - Email address.
+   - Password.
+   - Confirm password.
+   - Register button.
+   - Link to login page.
+   - Password validation.
+
+3. Landing Page (Optional)
+   - Application introduction.
+   - How FindIt works.
+   - Login and registration navigation.
+
+### B. User Pages
+
+1. User Dashboard
+   - Welcome message.
+   - Total lost reports.
+   - Total found reports.
+   - Pending claims.
+   - Recently reported items.
+   - Quick action buttons.
+
+2. Browse Items Page
+   - Display found-item cards.
+   - Search by item title.
+   - Filter by category.
+   - Filter by location.
+   - Display item status.
+   - View item details.
+
+3. Report Lost Item Page
+   - Item title.
+   - Description.
+   - Category.
+   - Last seen location.
+   - Date lost.
+   - Submit button.
+
+4. Report Found Item Page
+   - Item title.
+   - Description.
+   - Category.
+   - Found location.
+   - Date found.
+   - Submit button.
+
+5. Item Details Page
+   - Item title.
+   - Description.
+   - Category.
+   - Location.
+   - Report date.
+   - Report type.
+   - Current status.
+   - Claim button for eligible found items.
+
+6. My Reports Page
+   - Display reports submitted by the logged-in user.
+   - Show lost and found reports.
+   - Display report status.
+   - Allow editing or deletion when permitted.
+
+7. My Claims Page
+   - Display submitted claims.
+   - Item information.
+   - Claim submission date.
+   - Claim status.
+   - Admin comments, when available.
+
+8. Submit Claim Page or Modal
+   - Display selected item.
+   - Ownership verification description.
+   - Submit claim button.
+   - Validation messages.
+
+### C. Admin Pages
+
+1. Admin Dashboard
+   - Total registered users.
+   - Total lost reports.
+   - Total found reports.
+   - Pending claims.
+   - Approved claims.
+   - Rejected claims.
+   - Recently submitted reports.
+
+2. Manage Items Page
+   - Display all item reports.
+   - Search and filtering.
+   - View item details.
+   - Monitor item statuses.
+
+3. Manage Claims Page
+   - Display all claims.
+   - View ownership descriptions.
+   - View related item information.
+   - Approve claim button.
+   - Reject claim button.
+   - Admin comment input.
+
+4. Manage Users Page
+   - Display registered users.
+   - View user information.
+   - Display user role.
+
+## 4. UI/UX Requirements
+
+Design a modern, professional interface.
+
+Suggested visual direction:
+
+- Primary colour: Dark navy or deep blue.
+- Secondary colour: White.
+- Accent colour: Teal or green.
+- Background: Light grey.
+- Cards: White with subtle shadows.
+- Buttons: Consistent rounded corners.
+- Typography: Clean and readable.
+
+The application should look like a real SaaS product rather than a basic college assignment.
+
+Requirements:
+
+- Responsive design.
+- Desktop and mobile compatibility.
+- Consistent navbar and sidebar.
+- Reusable components.
+- Clear page headings.
+- Loading indicators.
+- Empty-state messages.
+- Error messages.
+- Success notifications.
+- Confirmation dialogs for destructive actions.
+
+Avoid excessive animations and unnecessary decorative elements.
+
+## 5. Suggested Frontend Folder Structure
+
+frontend/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── ItemCard.jsx
+│   │   ├── SearchBar.jsx
+│   │   ├── StatusBadge.jsx
+│   │   ├── Loading.jsx
+│   │   └── ProtectedRoute.jsx
+│   │
+│   ├── pages/
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── BrowseItems.jsx
+│   │   ├── ReportLostItem.jsx
+│   │   ├── ReportFoundItem.jsx
+│   │   ├── ItemDetails.jsx
+│   │   ├── MyReports.jsx
+│   │   ├── MyClaims.jsx
+│   │   └── AdminDashboard.jsx
+│   │
+│   ├── pages/admin/
+│   │   ├── ManageItems.jsx
+│   │   ├── ManageClaims.jsx
+│   │   └── ManageUsers.jsx
+│   │
+│   ├── services/
+│   │   ├── api.js
+│   │   ├── authService.js
+│   │   ├── itemService.js
+│   │   ├── claimService.js
+│   │   └── adminService.js
+│   │
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   │
+│   ├── hooks/
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── styles.css
+│
+├── .env.example
+├── Dockerfile
+├── nginx.conf
+├── package.json
+└── index.html
+
+## 6. Frontend and Backend API Integration
+
+The backend team will develop Java Spring Boot REST APIs.
+
+All frontend API requests must be organised inside the services folder.
+
+Base URL:
+
+VITE_API_BASE_URL=/api
+
+Expected API endpoints:
+
+### Authentication
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/me
+
+### Items
+POST /api/items
+GET /api/items
+GET /api/items/{id}
+PUT /api/items/{id}
+DELETE /api/items/{id}
+
+### Claims
+POST /api/claims
+GET /api/claims/my
+GET /api/claims/{id}
+
+### Admin
+GET /api/admin/dashboard
+GET /api/admin/items
+GET /api/admin/users
+GET /api/admin/claims
+PUT /api/admin/claims/{id}/approve
+PUT /api/admin/claims/{id}/reject
+
+Do not place API requests directly inside every page component.
+
+Create reusable service functions.
+
+For example:
+
+itemService.getItems()
+itemService.createItem()
+claimService.submitClaim()
+authService.login()
+
+Use the agreed API response structure and handle errors properly.
+
+## 7. Development and Mock Data
+
+The backend may not be ready while frontend development is in progress.
+
+Therefore:
+
+- Use temporary mock data for initial UI development.
+- Keep mock data separate from components.
+- Create the API service layer from the beginning.
+- Do not hardcode item records inside individual page components.
+- Do not make mock data the permanent application data source.
+- Make it easy to switch from mock services to real backend APIs.
+
+All pages must be functional from the frontend perspective.
+
+## 8. Important Business Rules
+
+- Only authenticated users can report items.
+- Only authenticated users can submit claims.
+- Users cannot claim their own found-item reports.
+- Only active found items can receive claims.
+- Users must not approve their own claims.
+- Only administrators can approve or reject claims.
+- Approved claims should display the returned status after backend confirmation.
+- Users must only see and modify their own reports and claims where applicable.
+
+Frontend restrictions are for user experience only. The backend must enforce all security and ownership rules.
+
+## 9. GitHub Collaboration Rules
+
+Work in the common FindIt repository.
+
+Suggested branches:
+
+Member 1:
+feature/frontend-ui
+
+Member 2:
+feature/frontend-integration
+
+Rules:
+
+1. Do not work directly on main.
+2. Do not modify backend files.
+3. Do not modify docker-compose.yml without coordinating with the DevOps member.
+4. Do not overwrite another member's work.
+5. Commit completed modules with meaningful messages.
+6. Push your branch regularly.
+7. Create Pull Requests into main.
+8. Coordinate shared files such as App.jsx, styles.css and routing before editing them.
+
+## 10. Completion Criteria
+
+The frontend will be considered complete when:
+
+- All required pages exist.
+- Navigation works.
+- User and admin interfaces are separated.
+- Forms have proper validation.
+- Search and filters work.
+- Mock data can demonstrate the complete user journey.
+- API service functions are implemented.
+- Loading, empty and error states are handled.
+- The application works on desktop and mobile.
+- npm run build completes successfully.
+- No major console errors exist.
+- The frontend can be integrated with the Spring Boot backend without restructuring the entire application.
+
+## 11. Final Instruction
+
+Prioritise a fully working frontend over unnecessary design complexity.
+
+Do not create placeholder buttons that do nothing.
+
+Do not invent backend endpoints or response formats without coordinating with the backend team.
+
+Preserve the agreed project architecture and communicate integration changes before implementing them.
+
+The final result must be a complete, organised, responsive frontend that can connect to the FindIt backend and run through Docker.
