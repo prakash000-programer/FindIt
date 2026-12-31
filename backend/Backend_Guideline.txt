@@ -1,0 +1,101 @@
+FINDIT - BACKEND  GUIDE
+=================================
+
+Project: FindIt - Smart Campus Lost & Found Portal
+Backend stack: Java 17, Spring Boot, PostgreSQL, Maven, REST API
+Contribution area: Backend APIs, business logic, authentication, database integration
+
+1. CONTRIBUTION GOAL
+-------------------
+Contribute backend improvements to FindIt by developing and testing Spring Boot APIs,
+business rules, and database-related functionality. Coordinate with the team before
+changing shared files or implementing a task.
+
+2. BACKEND STRUCTURE
+--------------------
+backend/
+  src/main/java/com/findit/
+    config/       Application configuration
+    controller/   REST API request handlers
+    dto/          Request/response data objects
+    entity/       Database entities
+    repository/   Database access
+    service/      Business logic
+    security/     Authentication and authorization
+  src/main/resources/
+    application.properties
+  src/test/       Automated tests
+  pom.xml         Maven configuration
+  Dockerfile      Backend container build
+
+3. CONTRIBUTION WORKFLOW
+-----------------------
+A. Sync the main branch before starting:
+   git switch main
+   git pull origin main
+
+B. Create a task-specific branch:
+   git switch -c feature/backend-api
+   (Use a distinct branch name for each task.)
+
+C. Make your changes in the backend folder.
+
+D. Build and test the backend:
+   cd backend
+   mvn clean test
+   mvn -DskipTests package
+
+E. Review your changes:
+   git status
+   git diff
+
+F. Commit your work:
+   git add backend
+   git commit -m "Add or update backend API"
+
+G. Push your branch:
+   git push -u origin feature/backend-api
+
+H. Open GitHub and create a Pull Request:
+   - Base branch: main
+   - Compare branch: your feature branch
+   - Describe what changed, why it was needed, and how you tested it.
+   - Request review from the project maintainer.
+   - Address review feedback, then wait for approval and merge.
+
+4. BACKEND CONTRIBUTION CHECKLIST
+-------------------------------
+[ ] Requirement discussed/confirmed with the team
+[ ] API route and HTTP method are appropriate
+[ ] Request data is validated
+[ ] Business rules are implemented in the service layer
+[ ] Database operations are handled through repositories
+[ ] Authentication and role/ownership checks are enforced where required
+[ ] Response and error handling are clear
+[ ] Tests are added or updated where practical
+[ ] No passwords, tokens, or private .env values are committed
+[ ] Build/tests pass
+[ ] Pull Request description and testing notes are complete
+
+5. FINDIT BUSINESS RULES TO PRESERVE
+------------------------------------
+- Public registration creates USER accounts only.
+- Only authenticated users can report items or submit claims.
+- Users cannot claim their own found items.
+- Only active FOUND items can receive ownership claims.
+- Duplicate pending claims for the same item are not allowed.
+- Only ADMIN users can approve or reject claims.
+- Pending claims mark the item CLAIMED.
+- Approved claims change the item status to RETURNED.
+- Rejected claims return the item to ACTIVE.
+- Removed reports should preserve history with REMOVED status.
+
+6. IMPORTANT TEAM PRACTICE
+--------------------------
+Do not push directly to main unless the maintainer explicitly asks you to.
+Use feature branches and Pull Requests. Confirm your task and coordinate with
+the team to reduce merge conflicts.
+
+Note:
+This guide is a contribution workflow document. Confirm repository-specific branch
+rules, test commands, and review requirements with the project maintainer.
