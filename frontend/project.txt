@@ -1,0 +1,8 @@
+ive created frontend using seven tools 
+1. React Router DOM
+2. CSS / Tailwind CSS
+3. Lucide React
+4. Fetch API / Axios
+5. React Components
+6. useState Hook
+7. useEffect Hook
