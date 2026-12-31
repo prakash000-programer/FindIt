@@ -18,7 +18,7 @@ The production frontend serves built assets, so after changing CSS or other fron
 
 ## GitHub Actions and Docker Hub
 
-The `CI and Docker Hub` workflow runs the backend Maven tests and frontend production build on pull requests and pushes. After successful checks, pushes to the repository's default branch publish `latest`, `1.0` (used by Compose), and commit-SHA tags; version tags matching `v*` publish version and commit-SHA tags.
+The `CI and Docker Hub` workflow runs the backend Maven tests and frontend production build on pull requests and pushes. After successful checks, branch pushes publish branch and commit-SHA tags; pushes to the repository's default branch also publish `latest` and `1.0` (used by Compose). Version tags matching `v*` publish version and commit-SHA tags. Pull requests never publish images.
 
 To enable image publishing, create a Docker Hub access token with permission to push images. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add these repository secrets:
 
