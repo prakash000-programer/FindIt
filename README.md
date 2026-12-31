@@ -14,6 +14,19 @@ docker compose up --build
 
 Open `http://localhost:3001` (or the port configured by `FRONTEND_PORT` in `.env`). To stop the services, press `Ctrl+C` and run `docker compose down`. PostgreSQL data is kept in the `postgres_data` volume.
 
+The production frontend serves built assets, so after changing CSS or other frontend files, rebuild and recreate its container with `docker compose up -d --build frontend`. If the old styling still appears, hard-refresh the browser.
+
+## GitHub Actions and Docker Hub
+
+The `CI and Docker Hub` workflow runs the backend Maven tests and frontend production build on pull requests and pushes. After successful checks, pushes to the repository's default branch publish `latest`, `1.0` (used by Compose), and commit-SHA tags; version tags matching `v*` publish version and commit-SHA tags.
+
+To enable image publishing, create a Docker Hub access token with permission to push images. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add these repository secrets:
+
+- `DOCKERHUB_USERNAME`: the Docker Hub account that owns `findit-backend` and `findit-frontend`.
+- `DOCKERHUB_TOKEN`: the Docker Hub access token (do not commit it to the repository).
+
+Set `DOCKERHUB_USERNAME` in your local `.env` to that same account before running Compose. After publishing, a host can pull the new default-branch images with `docker compose pull` and restart the services with `docker compose up -d`.
+
 For local frontend development, start PostgreSQL and the backend first. Compose exposes PostgreSQL on host port `5433` (container port `5432`) to avoid colliding with an existing local PostgreSQL service:
 
 ```powershell
