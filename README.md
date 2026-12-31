@@ -2,6 +2,41 @@
 
 A web-based Lost & Found Management System designed for college campuses. FindIt helps students report lost or found belongings, search for missing items, submit ownership claims, and securely recover their belongings through an admin verification process.
 
+## Run the integrated application
+
+The frontend now uses the Spring Boot REST API by default. PostgreSQL, the API, and the production frontend can be started together with Docker Desktop:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env and set private DB_PASSWORD, JWT_SECRET, and ADMIN_PASSWORD values.
+docker compose up --build
+```
+
+Open `http://localhost:3001` (or the port configured by `FRONTEND_PORT` in `.env`). To stop the services, press `Ctrl+C` and run `docker compose down`. PostgreSQL data is kept in the `postgres_data` volume.
+
+For local frontend development, start PostgreSQL and the backend first. Compose exposes PostgreSQL on host port `5433` (container port `5432`) to avoid colliding with an existing local PostgreSQL service:
+
+```powershell
+docker compose up -d database
+cd backend
+$env:SPRING_DATASOURCE_PASSWORD = "findit-local"
+mvn spring-boot:run
+```
+
+In another terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite URL (usually `http://localhost:5173`). Vite proxies `/api` requests to Spring Boot on port 8080. The backend creates its schema on first start. The development admin login defaults to `admin@findit.edu` / `findit-admin-local` when no `.env` is present; set `ADMIN_PASSWORD` in `.env` before deployment. Public registration always creates a `USER`.
+
+If you set a custom `DB_PASSWORD` in the root `.env`, set `SPRING_DATASOURCE_PASSWORD` to the same value in the backend terminal before `mvn spring-boot:run`.
+
+The backend defaults are configurable with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Set `VITE_USE_MOCK_DATA=true` in the frontend environment only when intentionally switching back to local demonstration data.
+
 ## 1. Project Overview
 
 Students frequently lose personal belongings such as ID cards, wallets, books, keys, and electronic devices within college campuses. Finding the rightful owner of these belongings can be difficult without a centralised reporting system.
@@ -37,7 +72,7 @@ Students frequently lose personal belongings such as ID cards, wallets, books, k
 - View user dashboard.
 - Report lost items.
 - Report found items.
-- Browse all active lost and found reports.
+- Browse active lost and found reports after signing in.
 - Search and filter items.
 - View item details.
 - Submit ownership claims.
@@ -57,7 +92,7 @@ Students frequently lose personal belongings such as ID cards, wallets, books, k
 ### USER
 - Register and log in.
 - Report lost or found items.
-- Browse available reports.
+- Browse available reports after signing in.
 - Submit claims for found items.
 - View personal reports and claims.
 
@@ -77,13 +112,16 @@ Public registration is restricted to the USER role. Admin accounts are created t
 4. A student who recognises a found item submits an ownership claim.
 5. The administrator reviews the claim and its ownership description.
 6. The administrator approves or rejects the claim.
-7. When approved, the item status changes to `RETURNED`.
+7. While a claim is pending, the item status is `CLAIMED` and it is hidden from Browse Items.
+8. When approved, the item status changes to `RETURNED`; when rejected, it returns to `ACTIVE`.
+9. Administrators can remove reports from Browse Items; removed reports keep their history with status `REMOVED`.
 
 ### Item Status
 
 - `ACTIVE`
 - `CLAIMED`
 - `RETURNED`
+- `REMOVED`
 
 ### Claim Status
 
@@ -235,8 +273,10 @@ Relationships:
 - Only active FOUND items can receive ownership claims.
 - Users cannot submit duplicate pending claims for the same item.
 - Only administrators can approve or reject claims.
+- Pending claims mark the found item `CLAIMED`; claimed and returned items do not appear in Browse Items.
 - Approved claims change the item status to `RETURNED`.
 - Rejected claims leave the item available as `ACTIVE`.
+- Administrators remove reports by marking them `REMOVED`, preserving claim history.
 - Backend authorization must enforce all role and ownership restrictions.
 
 ## 11. Docker Deployment

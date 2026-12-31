@@ -1,0 +1,39 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: findit
+      POSTGRES_USER: findit
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-findit-local}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U findit -d findit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    image: prakash143anime/findit-backend:1.0
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/findit
+      SPRING_DATASOURCE_USERNAME: findit
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-findit-local}
+      JWT_SECRET: ${JWT_SECRET:-findit-local-development-secret-change-before-deploying-2026}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@findit.edu}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-findit-admin-local}
+      FRONTEND_ORIGIN: http://localhost:${FRONTEND_PORT:-3001}
+    ports:
+      - "8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+  frontend:
+    image: prakash143anime/findit-frontend:1.0
+    ports:
+      - "${FRONTEND_PORT:-3001}:80"
+    depends_on:
+      - backend
+volumes:
+  postgres_data:
